@@ -1,0 +1,69 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id    Int     @id @default(autoincrement())
+}
+
+model Package {
+  id            Int         @id @default(autoincrement())
+  name          String
+  price         Float
+  numSessions   Int
+  startDate     DateTime
+  expirationDate DateTime
+  discount      Float      @default(0)
+  patients      Patient[]  @relation("PatientPackages")
+  payments      Payment[]
+  attendances   Attendance[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Payment {
+  id            Int       @id @default(autoincrement())
+  date          DateTime  @default(now())
+  amount        Float
+  paymentMethod String
+  billable      Boolean   @default(true)
+  package       Package   @relation(fields: [packageId], references: [id])
+  packageId     Int
+  patient       Patient   @relation(fields: [patientId], references: [id])
+  patientId     Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Attendance {
+  id            Int       @id @default(autoincrement())
+  date          DateTime
+  status        String    // 'show' or 'no_show'
+  patient       Patient   @relation(fields: [patientId], references: [id])
+  patientId     Int
+  package       Package   @relation(fields: [packageId], references: [id])
+  packageId     Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Patient {
+  id            Int         @id @default(autoincrement())
+  age           Int
+  birthDate     DateTime
+  schoolName    String?
+  name          String
+  lastName      String
+  packages      Package[]   @relation("PatientPackages")
+  payments      Payment[]
+  attendances   Attendance[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([name, lastName])
+}
