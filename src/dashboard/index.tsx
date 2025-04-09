@@ -13,8 +13,6 @@ const navigation: Navigation[] = [
   { name: "Dashboard", to: "/dashboard", icon: HomeIcon, current: true },
   { name: "Pacientes", to: "/dashboard/patients", icon: UsersIcon, current: false },
   { name: "Paquetes", to: "/dashboard/packages", icon: FolderIcon, current: false },
-  { name: "Asistencias", to: "/dashboard/attendance", icon: CalendarIcon, current: false },
-  { name: "Pagos", to: "/dashboard/payments", icon: BanknotesIcon, current: false },
 ];
 
 function classNames(...classes: string[]) {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DataTable } from '../../components/Table/DataTable';
 import { TableRow } from '../../components/Table/TableRow';
-import { Modal } from '../../components/Modal/Modal';
+import { DrawerComponent } from '../../components/Modal/Modal';
 import { DashboardLayout, Navigation } from '../layout';
 import {
   BanknotesIcon,
@@ -83,9 +83,9 @@ export function PaymentsPage() {
         ))}
       </DataTable>
 
-      <Modal
+      <DrawerComponent
         open={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        setOpen={() => setIsModalOpen(false)}
         title={selectedPayment ? 'Editar Pago' : 'Nuevo Pago'}
       >
         <form className="space-y-4">
@@ -177,7 +177,7 @@ export function PaymentsPage() {
             </button>
           </div>
         </form>
-      </Modal>
+      </DrawerComponent>
     </div>
     </DashboardLayout>
     </>

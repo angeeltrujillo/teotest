@@ -32,7 +32,7 @@ export const MainPage = () => {
             target="_blank"
             rel="noreferrer noopener"
           >
-            Chat on Discord 123
+            Chat on Discord
           </a>
         </div>
       </main>

@@ -1,4 +1,4 @@
-import { PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
+import { EyeIcon, PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 interface TableRowProps {
   columns: {
@@ -7,17 +7,21 @@ interface TableRowProps {
   }[];
   onEdit?: () => void;
   onDelete?: () => void;
+  onClick?: () => void;
 }
 
-export function TableRow({ columns, onEdit, onDelete }: TableRowProps) {
+export function TableRow({ columns, onEdit, onDelete, onClick }: TableRowProps) {
   return (
-    <tr className="border-t border-gray-200">
-      {columns.map((column) => (
-        <td key={column.key} className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-          {column.value.toString()}
-        </td>
-      ))}
-      <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+    <>
+      <tr>
+        {columns.map((column) => (
+          <td key={column.key} className="w-full max-w-0 py-4 pr-3 pl-4 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none whitespace-nowrap">
+            <div className="flex items-center">
+              {column.value.toString()}
+            </div>
+          </td>
+        ))}
+        <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
         {onEdit && (
           <button
             onClick={onEdit}
@@ -34,7 +38,16 @@ export function TableRow({ columns, onEdit, onDelete }: TableRowProps) {
             <TrashIcon className="h-5 w-5" />
           </button>
         )}
+        {onClick && (
+          <button
+            onClick={onClick}
+            className="text-indigo-600 hover:text-indigo-900"
+          >
+            <EyeIcon className="h-5 w-5" />
+          </button>
+        )}
       </td>
-    </tr>
-  );
+      </tr>
+    </>
+  )
 }

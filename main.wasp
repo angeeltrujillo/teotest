@@ -57,3 +57,139 @@ page PaymentsPage {
   authRequired: true,
   component: import { PaymentsPage } from "@src/dashboard/payments/PaymentsPage"
 }
+
+route PatientDetailRoute { path: "/dashboard/patients/:id", to: PatientDetailPage }
+page PatientDetailPage {
+  authRequired: true,
+  component: import { PatientDetailPage } from "@src/dashboard/patients/PatientDetailPage"
+}
+
+// ==================== Patient Operations ====================
+query getPatients {
+  fn: import { getPatients } from "@src/operations/patients.js",
+  entities: [Patient]
+}
+
+query getPatient {
+  fn: import { getPatient } from "@src/operations/patients.js",
+  entities: [Patient]
+}
+
+action createPatient {
+  fn: import { createPatient } from "@src/operations/patients.js",
+  entities: [Patient]
+}
+
+action updatePatient {
+  fn: import { updatePatient } from "@src/operations/patients.js",
+  entities: [Patient]
+}
+
+action deletePatient {
+  fn: import { deletePatient } from "@src/operations/patients.js",
+  entities: [Patient]
+}
+
+// ==================== Package Operations ====================
+query getPackages {
+  fn: import { getPackages } from "@src/operations/packages.js",
+  entities: [Package]
+}
+
+query getPackage {
+  fn: import { getPackage } from "@src/operations/packages.js",
+  entities: [Package]
+}
+
+action createPackage {
+  fn: import { createPackage } from "@src/operations/packages.js",
+  entities: [Package, Patient]
+}
+
+action updatePackage {
+  fn: import { updatePackage } from "@src/operations/packages.js",
+  entities: [Package, Patient]
+}
+
+action deletePackage {
+  fn: import { deletePackage } from "@src/operations/packages.js",
+  entities: [Package]
+}
+
+// ==================== Attendance Operations ====================
+query getAttendances {
+  fn: import { getAttendances } from "@src/operations/attendances.js",
+  entities: [Attendance]
+}
+
+query getAttendance {
+  fn: import { getAttendance } from "@src/operations/attendances.js",
+  entities: [Attendance]
+}
+
+action createAttendance {
+  fn: import { createAttendance } from "@src/operations/attendances.js",
+  entities: [Attendance]
+}
+
+action updateAttendance {
+  fn: import { updateAttendance } from "@src/operations/attendances.js",
+  entities: [Attendance]
+}
+
+action deleteAttendance {
+  fn: import { deleteAttendance } from "@src/operations/attendances.js",
+  entities: [Attendance]
+}
+
+// ==================== Payment Operations ====================
+query getPayments {
+  fn: import { getPayments } from "@src/operations/payments.js",
+  entities: [Payment]
+}
+
+query getPayment {
+  fn: import { getPayment } from "@src/operations/payments.js",
+  entities: [Payment]
+}
+
+action createPayment {
+  fn: import { createPayment } from "@src/operations/payments.js",
+  entities: [Payment]
+}
+
+action updatePayment {
+  fn: import { updatePayment } from "@src/operations/payments.js",
+  entities: [Payment]
+}
+
+action deletePayment {
+  fn: import { deletePayment } from "@src/operations/payments.js",
+  entities: [Payment]
+}
+
+// ==================== PatientPackage Operations ====================
+query getPatientPackages {
+  fn: import { getPatientPackages } from "@src/operations/patientPackages",
+  entities: [PatientPackage]
+}
+
+query getPatientPackage {
+  fn: import { getPatientPackage } from "@src/operations/patientPackages",
+  entities: [PatientPackage]
+}
+
+action createPatientPackage {
+  fn: import { createPatientPackage } from "@src/operations/patientPackages",
+  entities: [PatientPackage]
+}
+
+action updatePatientPackage {
+  fn: import { updatePatientPackage } from "@src/operations/patientPackages",
+  entities: [PatientPackage]
+}
+
+action deletePatientPackage {
+  fn: import { deletePatientPackage } from "@src/operations/patientPackages",
+  entities: [PatientPackage]
+}
